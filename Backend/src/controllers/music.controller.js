@@ -6,7 +6,17 @@ async function uploadMusic(req, res) {
   try {
 
     const { title } = req.body;
-    const by = req.user.id;
+    const by = req.user._id;
+
+    if(!title || !title.trim()) {
+
+      return res.status(400).json({
+        msg: 'Title is required'
+    });
+
+    }
+
+    const cleanTitle = title.trim();
 
     const file = req.file;
 
@@ -21,7 +31,7 @@ async function uploadMusic(req, res) {
 
     await musicModel.create({
 
-      title,
+      title: cleanTitle,
       by,
       musicUrl: response.url,
     });

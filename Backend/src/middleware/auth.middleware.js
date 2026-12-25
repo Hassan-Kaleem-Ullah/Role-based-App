@@ -13,13 +13,6 @@ async function authMiddleware(req, res, next) {
     try {
         
     const verifyToken = jwt.verify(token, process.env.JWT_SECRET);
-
-    if(verifyToken.role !== 'artist') {
-
-        return res.status(403).json({
-            msg: 'forbidden'
-        })
-    }
     
     req.user = verifyToken;
 
